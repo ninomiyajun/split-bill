@@ -34,17 +34,17 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 | 何を確かめるか | コマンド |
 |---|---|
-| 全部（手元で流す。PR の CI で、失敗すると PR が失敗になるのは、文書の検査、秘匿値の検査、検査の試験のうち 4 本と、`app-checks` の開発環境の定義の検査・lint・型の検査・依存の向きの検査・試験である。開発環境の定義の検査の試験は PR の CI で流さない。定期の走査は対象のパスを変える PR で検査の一式も流すが、失敗を報告に残すだけで PR を失敗にしない） | `npm run check` |
+| 全部（手元で流す。PR の CI で、失敗すると PR が失敗になるのは、文書の検査、秘匿値の検査、プロジェクト専用の検査の試験と、`app-checks` の開発環境の定義の検査・lint・型の検査・依存の向きの検査・試験である。定期の走査は対象のパスを変える PR で検査の一式も流すが、失敗を報告に残すだけで PR を失敗にしない） | `npm run check` |
 | lint | `npm run lint` |
 | 型 | `npm run typecheck` |
 | 試験 | `npm run test` |
 | 依存の向き（`ARCHITECTURE.md` の「依存の向き」の規則） | `npm run check:deps` |
 | 文書（必須のファイル、CLAUDE.md、地図、リンク、目録、行数、ARCHITECTURE.md に書いたパス、計画の必須の節、受け入れ確認の記録、製品の仕様の目録と状態、古い計画、検査の由来の記録、写しの中身） | `npm run check:docs` |
-| 検査の試験（`check-docs.sh` の検査と設定と追加の検査の口、早期通知 `notify.sh`、定期の走査 `drift-scan.sh`、段の読み取り `stack-adapter.sh`、開発環境の定義の検査 `check-compose.sh` の 5 本の試験） | `npm run test:harness` |
+| プロジェクト専用の検査の試験（`scripts/harness/checks.d/` の `*.test.sh`。1 本も無いときは、何も流さずに合格する） | `npm run test:harness` |
 | 秘匿値（作業ツリーの、コミットする全ファイル） | `npm run check:secrets` |
 | 秘匿値（push する範囲の各コミットの中身） | `bash scripts/harness/check-secrets.sh --commits` |
 | 開発環境の定義（`compose.yaml`・`compose.override.yaml`・`Dockerfile` の、ホストのパスの bind・値の埋め込み・build の context の読み込みなどの拒否） | `bash scripts/harness/check-compose.sh` |
-| 開発環境の定義の検査の試験 | `bash scripts/harness/check-compose.test.sh` |
+| 写しの試験（`scripts/harness/` の直下の `check-docs`・`notify`・`drift-scan`・`stack-adapter`・`check-compose` の `.test.sh` 5 本。普段は流さない。写しを更新したときに `harness-copies.sh` の `update --apply` が流す。`check-compose` は `--run-tool node-compose` も付けたときだけ流れる。次のファイルを変えたときは手で流す: `scripts/harness/harness.conf`・`docs/PLANS.md`・`docs/product-specs/README.md`・`docs/PRODUCT_SENSE.md` は `check-docs`、`.claude/settings.json`・`.codex/hooks.json` は `notify`、`compose.yaml` と `yaml` の版は `check-compose`） | `bash scripts/harness/<名前>.test.sh` |
 
 リンクの検査が見るのは、インラインのリンクと画像（角括弧の文字の直後に、丸括弧で囲んだ先を続ける形）で、先に空白も
 `)` も含まないものだけである。参照形式のリンク、山括弧で囲んだ先、タイトル付きの先、自動リンク、HTML の a 要素は検査しないので、
